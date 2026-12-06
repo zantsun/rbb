@@ -4,7 +4,7 @@
 
 Lightweight Windows desktop client for administering **Rust** game servers over WebRCON.
 
-[![Release](https://img.shields.io/github/v/release/zantsun/rbb)](https://github.com/zantsun/rbb/releases/latest)
+[![Release](https://img.shields.io/github/v/release/zantsun/rbb?include_prereleases)](https://github.com/zantsun/rbb/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d6)
 
@@ -26,7 +26,7 @@ English · [Русский](README.ru.md)
 
 ## Download
 
-Get `rbb.exe` from the [latest release](https://github.com/zantsun/rbb/releases/latest) and run it — no installer.
+Get `rbb.exe` from the [latest release](https://github.com/zantsun/rbb/releases) and run it — no installer.
 Requires Windows 10/11 with WebView2 (preinstalled on current systems).
 
 Data lives in `%AppData%\RustBigBrother\`. RCON passwords are stored in `config.json` in plain text, so keep that folder private; the Steam Web API key is kept in the Windows secure store (DPAPI).
