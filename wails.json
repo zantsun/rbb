@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "rust-big-brother",
+  "outputfilename": "rbb",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "zantsun"
+  },
+  "info": {
+    "companyName": "zantsun",
+    "productName": "Rust Big Brother",
+    "productVersion": "0.1.0",
+    "copyright": "Copyright © 2026 zantsun",
+    "comments": "Lightweight WebRCON admin client for Rust servers"
+  }
+}

@@ -1,0 +1,29 @@
+# syntax=docker/dockerfile:1
+# Cross-compile the Windows .exe from Linux. Wails' Windows target is pure Go
+# (go-webview2 loads WebView2 at runtime), so no CGO/mingw is needed.
+#
+#   DOCKER_BUILDKIT=1 docker build --target export \
+#     --output type=local,dest=./dist-win -f Dockerfile.windows .
+#
+# Result: ./dist-win/rbb.exe
+
+FROM golang:1.27-bookworm AS build
+ENV DEBIAN_FRONTEND=noninteractive
+ENV GOTOOLCHAIN=auto
+# Node 20 for the Vite frontend build; wails CLI for binding generation + packaging.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl ca-certificates git \
+ && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+ && apt-get install -y --no-install-recommends nodejs \
+ && rm -rf /var/lib/apt/lists/*
+RUN go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+ENV PATH="/go/bin:${PATH}"
+
+WORKDIR /src
+COPY . .
+# Generates wailsjs bindings, builds the frontend, then cross-builds the exe.
+RUN wails build -platform windows/amd64 -clean -o rbb.exe
+
+# Export stage: only the exe ends up in the output directory.
+FROM scratch AS export
+COPY --from=build /src/build/bin/rbb.exe /rbb.exe

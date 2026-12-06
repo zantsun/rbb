@@ -1,0 +1,50 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/rbb
+/build/bin
+
+# Go
+vendor/
+coverage.out
+
+# Local data: SQLite, rotated logs
+data/
+*.db
+*.db-wal
+*.db-shm
+logs/
+
+# Local config with RCON password
+config.json
+
+# Wails frontend build artifacts
+frontend/node_modules/
+frontend/dist/*
+frontend/package.json.md5
+!frontend/dist/.gitkeep
+# Wails-generated Go/TS bindings
+frontend/wailsjs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent worktrees (harness)
+.claude/
+
+# Windows cross-build output
+dist-win/
+
+# Design mockups (local, for development)
+docs/design/

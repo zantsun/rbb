@@ -1,0 +1,7 @@
+.git
+.claude
+dist-win
+build/bin
+frontend/node_modules
+frontend/dist
+frontend/wailsjs
